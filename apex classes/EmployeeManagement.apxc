@@ -1,0 +1,82 @@
+public class EmployeeManagement {
+    public static void addEmployee(String name, String email, Date birthDate, String dept){
+        if(!isValidEmail(email)){
+            System.debug('Invalid email id');
+            return;
+        }
+        
+        Employee__c emp = new Employee__c(
+        	EmployeeName__c = name,
+            EmployeeEmail__c = email,
+            Department__c = dept,
+            BirthDate__c = birthDate
+        );
+        insert emp;
+        System.debug('Employee added successfully');
+    }
+    
+    public static void viewEmployees(){
+        List<Employee__c> empList = [
+            SELECT EmployeeID__c, EmployeeName__c, 	EmployeeEmail__c, Department__c, BirthDate__c FROM Employee__c
+        ];
+        for(Employee__c e : empList) {
+            System.debug(
+                'ID: ' + e.EmployeeID__c +
+                ' | Name: ' + e.EmployeeName__c +
+                ' | Email: ' + e.EmployeeEmail__c +
+                ' | DOB: ' + e.BirthDate__c +
+                ' | Dept: ' + e.Department__c
+            );
+        }
+    }
+    
+    public static void updateEmployee(String empId, string newDept){
+        List<Employee__c> empList = [
+            SELECT EmployeeID__c, Department__c
+            FROM Employee__c
+            WHERE EmployeeID__c = :empId
+            LIMIT 1
+        ];
+        if(empList.size() > 0) {
+            empList[0].Department__c = newDept;
+            update empList;
+            System.debug('Employee Updated Successfully!');
+        } 
+        else {
+            System.debug('Employee Not Found!');
+        }
+    }
+    
+    public static void deleteEmployee(String empId) {
+
+        List<Employee__c> empList = [
+            SELECT Id
+            FROM Employee__c
+            WHERE EmployeeID__c = :empId
+            LIMIT 1
+        ];
+
+        if(empList.size() > 0) {
+            delete empList;
+            System.debug('Employee Deleted Successfully!');
+        } else {
+            System.debug('Employee Not Found!');
+        }
+    }
+    
+    public static Boolean isValidEmail(String email) {
+        Pattern pattern = Pattern.compile('^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$');
+        Matcher matcher = pattern.matcher(email);
+        return matcher.matches();
+    }
+
+    // MENU DISPLAY
+    public static void menu() {
+        System.debug('------ Employee Management ------');
+        System.debug('1. Add Employee');
+        System.debug('2. View Employees');
+        System.debug('3. Update Employee');
+        System.debug('4. Delete Employee');
+        System.debug('--------------------------------');
+    }
+}

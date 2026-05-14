@@ -1,0 +1,32 @@
+public class Student_DB {
+    public Student__c student {get; set;}
+    public List<Student__c> studentList {get; set;}
+    
+    public Student_DB(){
+    	student = new Student__c();
+        studentList = [SELECT Name, Roll_no__c, Percentage__c FROM Student__c];
+    }
+    
+    public Student_DB(Integer roll, String name, Decimal perc) {
+        student = new Student__c(
+            Roll_no__c = roll, 
+            Name = name, 
+            Percentage__c = perc
+        );
+        studentList = [SELECT Name, Roll_no__c, Percentage__c FROM Student__c];
+    }
+    
+    public void addStudent(){
+        insert student;
+        student = new Student__c();
+        studentList = [SELECT Name, Roll_no__c, Percentage__c FROM Student__c];
+        
+        System.debug(studentList);
+    }
+    
+    public void deleteStudent(){
+        Integer id = Integer.valueOf(student.Roll_no__c);
+        delete [SELECT Roll_no__c FROM Student__c WHERE Roll_no__c=:id];
+        studentList = [SELECT Name, Roll_no__c, Percentage__c FROM Student__c];
+    }
+}

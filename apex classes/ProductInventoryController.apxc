@@ -1,0 +1,66 @@
+public with sharing class ProductInventoryController {
+
+    public Product_Inventory__c productRec { get; set; }
+    public List<Product_Inventory__c> productList { get; set; }
+
+    public ProductInventoryController() {
+        productRec = new Product_Inventory__c();
+        loadProducts();
+    }
+
+    public void loadProducts() {
+        productList = [
+            SELECT Id,
+                   Name,
+                   Product_Name__c,
+                   Serial_No__c,
+                   Manufacture_Date__c,
+                   Expiry_Date__c
+            FROM Product_Inventory__c
+            ORDER BY CreatedDate DESC
+        ];
+    }
+
+    public PageReference saveProduct() {
+
+        insert productRec;
+
+        ApexPages.addMessage(
+            new ApexPages.Message(
+                ApexPages.Severity.CONFIRM,
+                'Product added successfully.'
+            )
+        );
+
+        productRec = new Product_Inventory__c();
+
+        loadProducts();
+
+        return null;
+    }
+
+    public void deleteProduct() {
+
+        String productId = ApexPages.currentPage()
+            .getParameters()
+            .get('pid');
+
+        Product_Inventory__c rec = [
+            SELECT Id
+            FROM Product_Inventory__c
+            WHERE Id = :productId
+            LIMIT 1
+        ];
+
+        delete rec;
+
+        ApexPages.addMessage(
+            new ApexPages.Message(
+                ApexPages.Severity.CONFIRM,
+                'Product deleted successfully.'
+            )
+        );
+
+        loadProducts();
+    }
+}

@@ -1,0 +1,24 @@
+<apex:page controller="SendEmailController" title="Send Email with Attachment">
+    <apex:sectionHeader title="Email Service" subtitle="Send Email with Attachment" />
+    
+    <apex:form id="emailForm">
+        <apex:pageMessages />
+        
+        <apex:pageBlock title="Email Menu">
+            <apex:pageBlockSection columns="1">
+                <apex:inputText value="{!toAddress}" label="To Address" required="true" />
+                <apex:inputText value="{!subject}" label="Subject" />
+                <apex:inputTextarea value="{!body}" label="Body" rows="5" cols="50" />
+                
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Select Attachment" />
+                    <apex:inputFile value="{!fileBody}" filename="{!fileName}" contentType="{!contentType}" />
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockButtons location="bottom">
+                <apex:commandButton action="{!sendEmailWithAttachment}" value="Send Email" />
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

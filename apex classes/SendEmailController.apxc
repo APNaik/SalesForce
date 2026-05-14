@@ -1,0 +1,34 @@
+public class SendEmailController {
+    public String toAddress {get; set;}
+    public String subject {get; set;}
+    public String body {get; set;}
+    
+    public Blob fileBody {get; set;}
+    public String fileName {get; set;}
+    public String contentType {get; set;}
+
+    public void sendEmailWithAttachment() {
+        Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
+
+        mail.setToAddresses(new String[] {toAddress});
+        mail.setSubject(subject);
+        mail.setPlainTextBody(body);
+
+        if (fileBody != null) {
+            Messaging.EmailFileAttachment efa = new Messaging.EmailFileAttachment();
+            efa.setFileName(fileName);
+            efa.setBody(fileBody);
+            efa.setContentType(contentType);
+            
+            mail.setFileAttachments(new Messaging.EmailFileAttachment[] {efa});
+        }
+
+        Messaging.SendEmailResult[] results = Messaging.sendEmail(new Messaging.SingleEmailMessage[] {mail});
+
+        if (results[0].isSuccess()) {
+            System.debug('Email Sent Successfully!');
+        } else {
+            System.debug('Operation failed');
+        }
+    }
+}
